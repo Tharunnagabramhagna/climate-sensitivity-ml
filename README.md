@@ -1,14 +1,103 @@
+<div align="center">
+
+<sub>RESEARCH PORTFOLIO &nbsp; / &nbsp; SCIENTIFIC MACHINE LEARNING &nbsp; / &nbsp; CLIMATE DYNAMICS</sub>
+
 # Investigating Climate Sensitivity Under 2×CO₂
 
-**Empirical Time-Series Machine Learning and 1D Ocean-Diffusion Physical Climate Modeling (1958–2026)**
+### Learning from observations. Modeling with physics.
 
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
-[![Tests: 34 Passed](https://img.shields.io/badge/tests-34%20passed-brightgreen.svg)]()
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)]()
+**A dual-framework investigation of historical temperature predictability and multi-century ocean heat uptake.**
+
+<img src="https://img.shields.io/badge/OBSERVATIONAL_ARCHIVE-1958%E2%80%932026-075985?style=for-the-badge" alt="Observational archive"/>
+<img src="https://img.shields.io/badge/PHYSICAL_HORIZON-500_YEARS-0F766E?style=for-the-badge" alt="Physical horizon"/>
+
+<a href="hector_outputs/01_hector_probabilistic_plume_500yr.pdf"><img src="hector_outputs/01_hector_probabilistic_plume_500yr.png" width="100%" alt="Scientific ensemble visualization of warming under abrupt carbon dioxide doubling"/></a>
+
+<sub>ABRUPT DOUBLING EXPERIMENT &nbsp; · &nbsp; 5,000 PRIOR SAMPLES &nbsp; · &nbsp; IDEALIZED PHYSICAL RESPONSE</sub>
+
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Ridge Regression](https://img.shields.io/badge/ML-Ridge%20Regression-0891B2?style=for-the-badge)](#methodology)
+[![DOECLIM](https://img.shields.io/badge/Physics-DOECLIM-0F766E?style=for-the-badge)](#physical-climate-simulation-doeclim)
+[![Matplotlib](https://img.shields.io/badge/Visualization-Matplotlib-2563EB?style=for-the-badge)](#visualization-gallery)
+
+[![Reported tests](https://img.shields.io/badge/Reported%20tests-34%20passed-15803D?style=flat-square)](#testing-and-reproducibility)
+[![License](https://img.shields.io/badge/License-MIT-0F766E?style=flat-square)](https://opensource.org/license/mit)
+[![Stars](https://img.shields.io/github/stars/Tharunnagabramhagna/climate-sensitivity-ml?style=flat-square&color=EAB308)](https://github.com/Tharunnagabramhagna/climate-sensitivity-ml/stargazers)
+[![Last commit](https://img.shields.io/github/last-commit/Tharunnagabramhagna/climate-sensitivity-ml?style=flat-square&color=0891B2)](https://github.com/Tharunnagabramhagna/climate-sensitivity-ml/commits/main/)
+
+**[Research](#introduction) · [Data](#datasets-and-sources) · [Methods](#methodology) · [Results](#model-evaluation-and-results) · [Physics](#physical-climate-simulation-doeclim)**
+
+**[Gallery](#visualization-gallery) · [Reproduce](#installation-and-setup) · [Limitations](#scientific-limitations) · [References](#acknowledgements-and-citations)**
+
+</div>
 
 ---
 
-## 1. Introduction
+## Research at a Glance
+
+<table>
+<tr>
+<td align="center" width="25%"><h2>814</h2><b>Historical months</b><br/><sub>Frozen benchmark · 1958–2025</sub></td>
+<td align="center" width="25%"><h2>120</h2><b>Held-out months</b><br/><sub>January 2016 – December 2025</sub></td>
+<td align="center" width="25%"><h2>5,000</h2><b>Ensemble members</b><br/><sub>Physical prior propagation</sub></td>
+<td align="center" width="25%"><h2>28</h2><b>Scientific plots</b><br/><sub>PNG and selected vector PDFs</sub></td>
+</tr>
+<tr>
+<td align="center" colspan="2"><h2>0.1124°C</h2><b>One-step RMSE</b><br/><sub>Observed temperature lags</sub></td>
+<td align="center"><h2>0.1754°C</h2><b>Recursive RMSE</b><br/><sub>Observed CO₂ conditioning</sub></td>
+<td align="center"><h2>2.32°C</h2><b>Year-500 median</b><br/><sub>Prior-driven warming</sub></td>
+</tr>
+</table>
+
+> [!IMPORTANT]
+> Predictive skill is not equilibrium climate sensitivity. Ridge Regression does not independently identify ECS; the physical ensemble propagates assumed parameter priors rather than estimating an observational posterior.
+
+## Two Complementary Research Tracks
+
+| 01 / Empirical intelligence | 02 / Physical climate dynamics |
+|:---|:---|
+| **Ridge Regression · ARX** | **DOECLIM · Ocean diffusion** |
+| Historical observations and chronological evaluation | Idealized forcing and energy-balance constraints |
+| One-step and recursive temperature prediction | Multi-century transient warming and uncertainty |
+| [Explore empirical results](#model-evaluation-and-results) | [Explore physical experiments](#physical-climate-simulation-doeclim) |
+
+---
+
+## Research Architecture
+
+```mermaid
+flowchart TD
+    A[NOAA CO2 observations] --> C[Calendar alignment]
+    B[NASA GISTEMP anomalies] --> C
+    C --> D[Frozen historical benchmark]
+    C --> U[Separate updated archive]
+    D --> E[Lagged ARX features]
+    E --> F[Chronological Ridge training]
+    F --> G[Protocol A: one-step]
+    F --> H[Protocol B: recursive]
+    U --> I[Conditional 2026 evaluation]
+    F --> I
+    J[Assumed physical parameter priors] --> K[1D ocean diffusion solver]
+    K --> L[Abrupt doubling and 1 percent experiments]
+    G --> M[Scientific interpretation]
+    H --> M
+    I --> M
+    L --> M
+    classDef data fill:#164E63,stroke:#67E8F9,color:#FFFFFF
+    classDef empirical fill:#1E3A8A,stroke:#93C5FD,color:#FFFFFF
+    classDef physical fill:#064E3B,stroke:#6EE7B7,color:#FFFFFF
+    classDef synthesis fill:#312E81,stroke:#C4B5FD,color:#FFFFFF
+    class A,B,C,D,U data
+    class E,F,G,H,I empirical
+    class J,K,L physical
+    class M synthesis
+```
+
+The empirical and physical branches answer complementary questions. The physical ensemble is not fitted to the Ridge predictions.
+
+---
+
+## Introduction
 
 **Investigating Climate Sensitivity Under 2×CO₂** examines the empirical and thermodynamic relationship between atmospheric carbon dioxide ($\text{CO}_2$) concentrations and global mean surface temperature anomalies from 1958 through 2026.
 
@@ -16,10 +105,10 @@ A central distinction underpins this study: **ordinary temperature prediction** 
 
 ---
 
-## 2. Key Features
+## Key Features
 
 - **Historical Climate Dataset Processing:** Chronological alignment and integrity verification of monthly NOAA Mauna Loa $\text{CO}_2$ and NASA GISTEMP surface temperature anomaly series (814 contiguous months, 1958–2025 benchmark; extended through October 2026 in isolated `data/updated/`).
-- **Regularized Empirical Modeling:** L2-regularized Ridge Regression ($\alpha = 0.01$) built on a centralized, strictly causal 9-feature autoregressive exogenous (ARX) pipeline.
+- **Regularized Empirical Modeling:** L2-regularized Ridge Regression ($\alpha = 0.01$) built on a centralized, temporally lagged 9-feature autoregressive exogenous (ARX) pipeline.
 - **Dual Evaluation Protocols:** Contrasts **Protocol A** (1-step-ahead teacher-forced evaluation) against **Protocol B** (10-year autonomous recursive rollout without intermediate observed temperatures).
 - **DOECLIM Physical Climate Simulation:** Python 1D ocean-diffusion energy-balance solver implementing idealized `abrupt-2xCO2` and `1pctCO2` experiments deterministically and over a 5,000-member Monte Carlo prior ensemble.
 - **Statistical & Residual Diagnostics:** Non-stationarity detrending/differencing checks, era-stratified attribution, normality diagnostics, and Wold-decomposition nominal prediction intervals.
@@ -28,7 +117,7 @@ A central distinction underpins this study: **ordinary temperature prediction** 
 
 ---
 
-## 3. Research Objectives
+## Research Objectives
 
 This project addresses four core research questions:
 
@@ -39,7 +128,7 @@ This project addresses four core research questions:
 
 ---
 
-## 4. Datasets and Sources
+## Datasets and Sources
 
 All datasets are cleanly isolated under `data/` with strict separation between the frozen historical benchmark (`data/raw/`, `data/processed/`) and the extended observational archive (`data/updated/`).
 
@@ -48,7 +137,7 @@ All datasets are cleanly isolated under `data/` with strict separation between t
 | **Raw $\text{CO}_2$** | [`data/raw/co2_mm_mlo.csv`](data/raw/co2_mm_mlo.csv) | NOAA Global Monitoring Laboratory (Mauna Loa Observatory) | 1958-03 to 2026-09 | Monthly dry-air mole fraction (`ppm`), WMO X2019 scale |
 | **Raw Temperature** | [`data/raw/gistemp_monthly.csv`](data/raw/gistemp_monthly.csv) | Composite CSV containing NOAA NCEI `GCAG` (1901–2000 baseline) and NASA GISS `GISTEMP` v4 (1951–1980 baseline) | 1880-01 to 2026-07 | Benchmark filters strictly for `Source == 'GISTEMP'` (ending 2025-12) |
 | **Frozen Benchmark** | [`data/processed/climate_paired.csv`](data/processed/climate_paired.csv) | Exact calendar `(year, month)` inner join of NOAA $\text{CO}_2$ and NASA GISTEMP | 1958-03 to 2025-12 | 814 contiguous monthly rows; 0 missing months, 0 duplicates |
-| **Updated $\text{CO}_2$** | [`data/updated/co2_mm_mlo_latest.csv`](data/updated/co2_mm_mlo_latest.csv) | NOAA GML Mauna Loa Observatory | 1958-03 to 2026-10 | 824 paired monthly observations |
+| **Updated $\text{CO}_2$** | [`data/updated/co2_mm_mlo_latest.csv`](data/updated/co2_mm_mlo_latest.csv) | NOAA GML Mauna Loa Observatory | 1958-03 to 2026-10 | 824 monthly observations in the paired archive |
 | **Updated Temperature** | [`data/updated/gistemp_glb_latest.csv`](data/updated/gistemp_glb_latest.csv) | NASA GISS GISTEMP v4 data obtained via the **Green Decades** third-party mirror (`date,value` tidy format; official NASA server timed out during update) | 1880-01 to 2026-10 | 1,762 monthly rows; 1951–1980 baseline ($^\circ\text{C}$); original NASA GISS attribution preserved |
 | **Updated Paired** | [`data/updated/climate_paired_updated.csv`](data/updated/climate_paired_updated.csv) | Generated by [`src/data_updater.py`](src/data_updater.py) joining updated NOAA $\text{CO}_2$ and Green Decades GISTEMP v4 mirror | 1958-03 to 2026-10 | 824 rows with embedded provenance metadata headers |
 
@@ -56,10 +145,10 @@ All datasets are cleanly isolated under `data/` with strict separation between t
 
 ---
 
-## 5. Methodology
+## Methodology
 
 ### 5.1 Preprocessing & Feature Engineering (`src/features.py`)
-After an inner join on `(year, month)` without synthetic interpolation, `build_climate_features()` constructs **9 strictly causal input features** for target $T_t$ (`temp_anomaly_c`) using only observations available at or before month $t - 1$:
+After an inner join on `(year, month)` without synthetic interpolation, `build_climate_features()` constructs **9 temporally available input features** for target $T_t$ (`temp_anomaly_c`) using observations available at or before month $t - 1$ and known calendar information for month $t$:
 - **Autoregressive Temperature Lags (4):** `temp_lag1` ($T_{t-1}$), `temp_lag2` ($T_{t-2}$), `temp_lag3` ($T_{t-3}$), `temp_lag12` ($T_{t-12}$).
 - **Exogenous $\text{CO}_2$ Forcing & Differentials (3):** `ln_co2_lag1` ($\ln \text{CO}_{2, t-1}$), `co2_diff1` ($\text{CO}_{2,t-1} - \text{CO}_{2,t-2}$), `co2_diff12` ($\text{CO}_{2,t-1} - \text{CO}_{2,t-13}$).
 - **Seasonal Harmonics (2):** `sin_month` ($\sin(2\pi m / 12)$), `cos_month` ($\cos(2\pi m / 12)$).
@@ -79,7 +168,7 @@ Computing the 13-month lag (`co2_diff12`) drops the first 13 rows (`1958-03` to 
 
 ---
 
-## 6. Model Evaluation and Results
+## Model Evaluation and Results
 
 Evaluated strictly out-of-sample on the untouched **January 2016 – December 2025** test period (120 months):
 
@@ -89,26 +178,39 @@ Evaluated strictly out-of-sample on the untouched **January 2016 – December 20
 | **MAE** | **0.0897°C** | **0.1316°C** |
 | **$R^2$** | **0.6532** | **0.1555** |
 
+### Performance Against Persistence
+
+| Evaluation | Ridge RMSE | Persistence RMSE | Relative RMSE reduction |
+|:---|---:|---:|---:|
+| Protocol A | 0.1124°C | 0.1179°C | 4.7% |
+| Protocol B | 0.1754°C | 0.2453°C | 28.5% |
+
+<div align="center">
+  <img src="modeling_outputs/faculty_graphs/05_recursive_forecast_vs_actual.png" width="900" alt="Recursive Ridge forecast compared with observations and persistence"/>
+</div>
+
+*Protocol B is autonomous with respect to temperature feedback, but conditional on observed CO₂. It is not an unconditional ten-year forecast.*
+
 ### Why Recursive Predictions Have Lower Skill
 Under Protocol A, supplying observed $T_{t-1}$ resets forecast error every month; high monthly persistence ($\rho_1 \approx 0.785$) makes 1-step prediction structurally much easier. Under Protocol B, errors from each month propagate recursively through the autoregressive coefficients ($\phi_1 \approx +0.4327, \phi_2 \approx +0.2570$) without intermediate ground-truth resets, leading to variance damping, drift from unmodeled internal modes (such as El Niño / La Niña events), and higher cumulative error.
 
 ### Baseline Comparison Context
 To contextualize short-term autocorrelation versus genuine multi-year trend skill, models are also compared against **Naive Persistence (Lag-1)**:
 - **Protocol A Definition ($\hat{T}_t = T_{t-1}^{\text{obs}}$):** Achieves $\text{RMSE} = 0.1179^\circ\text{C}$, $\text{MAE} = 0.0941^\circ\text{C}$, $R^2 = +0.6186$. Ridge reduces RMSE by $4.7\%$ over persistence.
-- **Protocol B Definition ($\hat{T}_{t} = T_{\text{2015-12}}^{\text{obs}}$ held constant across all 120 test months):** Collapses to $\text{RMSE} = 0.2453^\circ\text{C}$, $\text{MAE} = 0.2144^\circ\text{C}$, $R^2 = -0.6517$, whereas Ridge retains positive explanatory skill ($R^2 = +0.1555$) by tracking $\ln\text{CO}_2$ forcing.
-- **Tree Ensembles (Random Forest, Gradient Boosting, XGBoost):** Under Protocol A, all tested tree models record negative out-of-sample $R^2$ ($-0.1164$ to $-0.3643$) because decision trees cannot extrapolate beyond historical training target bounds ($< +1.1^\circ\text{C}$ pre-2016) into the warmer 2016–2025 decade.
+- **Protocol B Definition ($\hat{T}_{t} = T_{\text{2015-12}}^{\text{obs}}$ held constant across all 120 test months):** Collapses to $\text{RMSE} = 0.2453^\circ\text{C}$, $\text{MAE} = 0.2144^\circ\text{C}$, $R^2 = -0.6517$, whereas Ridge retains positive predictive skill ($R^2 = +0.1555$) while using observed CO₂ as an exogenous input.
+- **Tree Ensembles (Random Forest, Gradient Boosting, XGBoost):** Under Protocol A, all tested tree models record negative out-of-sample $R^2$ ($-0.1164$ to $-0.3643$) consistent with the limited ability of tree-based models to extrapolate trends into the warmer 2016–2025 decade. This is an interpretation of the benchmark, not a universal bound on boosted-tree predictions.
 
 ---
 
-## 7. Physical Climate Simulation (DOECLIM)
+## Physical Climate Simulation (DOECLIM)
 
 [`src/simulate_hector_2xco2.py`](src/simulate_hector_2xco2.py) implements a native Python **DOECLIM** (Diffusion Ocean Energy Balance Climate Model) 1D thermodynamic solver coupling a $100\text{ m}$ mixed surface layer to a 40-layer ($4,000\text{ m}$) diffusive deep ocean solved via Backward Euler matrix inversion ($\Delta t = 1.0\text{ yr}$):
 
 - **Numerical Verification:** Integrated top-of-atmosphere (TOA) energy uptake matches cumulative ocean heat content change ($\Delta\text{OHC}$) with a relative residual of **$5.45 \times 10^{-13}\%$** at Year 100, and time-step refinement ($\Delta t = 1.0\text{ yr}$ vs. $0.1\text{ yr}$) converges within **$0.0023^\circ\text{C}$**.
 - **Idealized $2\times\text{CO}_2$ Experiments:**
   - `abrupt-2xCO2` (instantaneous doubling from $280\text{ ppm}$ to $560\text{ ppm}$ integrated for 500 years)
-  - `1pctCO2` (1%/year compounding $\text{CO}_2$ increase reaching doubling at Year 70 to diagnose Transient Climate Response, TCR)
-- **Monte Carlo Prior Propagation ($N = 5,000$):** Samples assumed IPCC AR6 parameter bounds:
+  - `1pctCO2` (1%/year compounding $\text{CO}_2$ increase reaching approximately double at Year 70 to diagnose Transient Climate Response, TCR)
+- **Monte Carlo Prior Propagation ($N = 5,000$):** Samples project-defined parameter priors informed by IPCC AR6:
   - `ECS`: Skewed normal (`a=2.5, loc=2.2, scale=1.1`, clipped `[1.4, 7.0] °C`; median $\approx 3.00^\circ\text{C}$)
   - Ocean diffusivity $\kappa$: Log-normal (`mean=ln(2.3), sigma=0.30`, clipped `[0.6, 5.0] cm²/s`)
   - $2\times\text{CO}_2$ forcing $F_{2\times}$: Normal (`mean=3.93, sd=0.40`, clipped `[2.8, 5.2] W/m²`)
@@ -119,7 +221,7 @@ To contextualize short-term autocorrelation versus genuine multi-year trend skil
 
 ---
 
-## 8. Visualization Gallery
+## Visualization Gallery
 
 All 28 project plots (35 files including vector PDFs) can be browsed offline in [`GRAPH_INDEX.html`](GRAPH_INDEX.html) (`python main.py --gallery`). The six primary faculty presentation visualizations support interactive desktop inspection (`python run_graph.py [1-6]`):
 
@@ -134,10 +236,29 @@ All 28 project plots (35 files including vector PDFs) can be browsed offline in 
 
 ---
 
-## 9. Project Structure
+### Scientific Figure Atlas
+
+| **Observed vs. predicted** | **Historical test timeline** |
+|:---:|:---:|
+| [![Observed vs. predicted](modeling_outputs/faculty_graphs/01_actual_vs_predicted_scatter.png)](modeling_outputs/faculty_graphs/01_actual_vs_predicted_scatter.pdf) | [![Historical test timeline](modeling_outputs/faculty_graphs/02_actual_vs_predicted_timeline.png)](modeling_outputs/faculty_graphs/02_actual_vs_predicted_timeline.pdf) |
+| [Full PNG](modeling_outputs/faculty_graphs/01_actual_vs_predicted_scatter.png) · [Vector PDF](modeling_outputs/faculty_graphs/01_actual_vs_predicted_scatter.pdf) | [Full PNG](modeling_outputs/faculty_graphs/02_actual_vs_predicted_timeline.png) · [Vector PDF](modeling_outputs/faculty_graphs/02_actual_vs_predicted_timeline.pdf) |
+
+| **Temporal residuals** | **Residual distribution** |
+|:---:|:---:|
+| [![Temporal residuals](modeling_outputs/faculty_graphs/03_prediction_residuals_timeline.png)](modeling_outputs/faculty_graphs/03_prediction_residuals_timeline.pdf) | [![Residual distribution](modeling_outputs/faculty_graphs/04_residual_distribution_kde.png)](modeling_outputs/faculty_graphs/04_residual_distribution_kde.pdf) |
+| [Full PNG](modeling_outputs/faculty_graphs/03_prediction_residuals_timeline.png) · [Vector PDF](modeling_outputs/faculty_graphs/03_prediction_residuals_timeline.pdf) | [Full PNG](modeling_outputs/faculty_graphs/04_residual_distribution_kde.png) · [Vector PDF](modeling_outputs/faculty_graphs/04_residual_distribution_kde.pdf) |
+
+| **Recursive forecast** | **Historical CO₂ and temperature** |
+|:---:|:---:|
+| [![Recursive forecast](modeling_outputs/faculty_graphs/05_recursive_forecast_vs_actual.png)](modeling_outputs/faculty_graphs/05_recursive_forecast_vs_actual.pdf) | [![Historical CO₂ and temperature](modeling_outputs/faculty_graphs/06_historical_co2_vs_temperature.png)](modeling_outputs/faculty_graphs/06_historical_co2_vs_temperature.pdf) |
+| [Full PNG](modeling_outputs/faculty_graphs/05_recursive_forecast_vs_actual.png) · [Vector PDF](modeling_outputs/faculty_graphs/05_recursive_forecast_vs_actual.pdf) | [Full PNG](modeling_outputs/faculty_graphs/06_historical_co2_vs_temperature.png) · [Vector PDF](modeling_outputs/faculty_graphs/06_historical_co2_vs_temperature.pdf) |
+
+---
+
+## Project Structure
 
 ```text
-climate_sensitivity_ml/
+climate-sensitivity-ml/
 ├── .gitignore                                  # Cache, venv, temp & OS exclusions
 ├── GRAPH_INDEX.html                            # Offline browser gallery for all 28 plots
 ├── README.md                                   # Primary project documentation
@@ -214,7 +335,10 @@ climate_sensitivity_ml/
 
 ---
 
-## 10. Installation and Setup
+## Installation and Setup
+
+> [!TIP]
+> For a complete reproduction, install the dependencies, run `python main.py --all`, and inspect the generated figures and test results. For visual exploration only, use the gallery command described below.
 
 ### Prerequisites
 - Python **3.10+** (verified on Python 3.14 on Windows)
@@ -224,23 +348,23 @@ climate_sensitivity_ml/
 ```powershell
 # 1. Clone the repository
 git clone https://github.com/Tharunnagabramhagna/climate-sensitivity-ml.git
-cd climate_sensitivity_ml
+cd climate-sensitivity-ml
 
 # 2. Create a virtual environment
 python -m venv .venv
 
 # 3. Activate the virtual environment
-.venv\Scripts\activate
+.\.venv\Scripts\Activate.ps1
 
 # 4. Install dependencies
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 *(On Linux/macOS, activate with `source .venv/bin/activate`.)*
 
 ---
 
-## 11. Execution Guide
+## Execution Guide
 
 Run project workflows from the repository root using [`main.py`](main.py) or [`run_graph.py`](run_graph.py):
 
@@ -257,7 +381,7 @@ Run project workflows from the repository root using [`main.py`](main.py) or [`r
 
 ---
 
-## 12. Testing and Reproducibility
+## Testing and Reproducibility
 
 Execute the full automated verification suite directly with:
 ```powershell
@@ -268,18 +392,18 @@ The test suite comprises **34 automated tests** across six modules covering CLI 
 
 ---
 
-## 13. Scientific Limitations
+## Scientific Limitations
 
-1. **Correlation vs. Causation:** High raw correlation between $\text{CO}_2$ and global temperature ($r = 0.9278$) drops sharply under quadratic detrending ($r = 0.1451$) and 1-month first-differencing ($r = -0.0218$). Raw correlation reflects shared non-stationary upward drift and must not be misinterpreted as direct monthly causality.
-2. **Historical Trends & Non-Stationarity:** Both series behave as $I(1)$ non-stationary processes. Models fit on recent decades cannot disentangle multi-decadal greenhouse forcing from internal oceanic modes (ENSO, PDO, AMO) or intermittent volcanic/aerosol forcing.
-3. **Limited Long-Term Recursive Skill:** While Ridge maintains positive $R^2$ over 10 years ($+0.1555$), recursive error compounding doubles its RMSE relative to 1-step teacher forcing and leaves multi-year internal climate variability unpredicted.
+1. **Correlation vs. Causation:** High raw correlation between $\text{CO}_2$ and global temperature ($r = 0.9278$) drops sharply under quadratic detrending ($r = 0.1451$) and 1-month first-differencing ($r = -0.0218$). Raw correlation is strongly influenced by shared non-stationary upward drift and must not be misinterpreted as direct monthly causality.
+2. **Historical Trends & Non-Stationarity:** The reported diagnostics suggest non-stationary behavior consistent with $I(1)$ processes. Models fit on recent decades cannot disentangle multi-decadal greenhouse forcing from internal oceanic modes (ENSO, PDO, AMO) or intermittent volcanic/aerosol forcing.
+3. **Limited Long-Term Recursive Skill:** While Ridge maintains positive $R^2$ over 10 years ($+0.1555$), recursive forecasting increases RMSE by approximately 56% relative to 1-step teacher forcing and leaves multi-year internal climate variability unpredicted.
 4. **Simplified Physical Model Assumptions:** DOECLIM approximates the entire global ocean as a globally uniform 1D vertical heat-diffusion column ($4,000\text{ m}$ depth, constant vertical diffusivity $\kappa$ per draw) with fixed climate feedback parameter $\lambda$, omitting spatial circulation changes, state-dependent feedbacks, and interactive carbon-cycle coupling.
-5. **Uncertainty in Climate Sensitivity & Priors:** The 5,000-member Monte Carlo ensemble propagates assumed IPCC AR6 prior bounds rather than deriving an empirical Bayesian posterior conditioned on historical observations.
+5. **Uncertainty in Climate Sensitivity & Priors:** The 5,000-member Monte Carlo ensemble propagates project-defined, AR6-informed priors rather than deriving an empirical Bayesian posterior conditioned on historical observations.
 6. **Observational Data & Nominal Intervals:** The model excludes explicit aerosol, solar, volcanic, and ENSO indices; 2026 forecast intervals ($\pm 1.96\sigma_h$) are uncalibrated nominal analytical bounds assuming i.i.d. Gaussian innovations despite observed residual autocorrelation ($DW \approx 1.53$). See [`docs/MODEL_LIMITATIONS.md`](docs/MODEL_LIMITATIONS.md) for full details.
 
 ---
 
-## 14. Future Scope
+## Future Scope
 
 - **Independent Dataset Cross-Validation:** Benchmark model generalization against HadCRUT5, Berkeley Earth, and ERA5 reanalysis datasets across pre-1958 and regional latitude bands.
 - **Additional Radiative Forcings & Feedbacks:** Incorporate explicit volcanic stratospheric aerosol optical depth, anthropogenic aerosol forcing, solar irradiance, and ENSO indices (e.g., ONI/MEI) into both ARX and energy-balance formulations.
@@ -288,7 +412,7 @@ The test suite comprises **34 automated tests** across six modules covering CLI 
 
 ---
 
-## 15. Documentation References
+## Documentation References
 
 - [`docs/SCIENTIFIC_METHODOLOGY.md`](docs/SCIENTIFIC_METHODOLOGY.md) — Mathematical formulations, ARX derivations, and DOECLIM thermodynamics.
 - [`docs/MODEL_LIMITATIONS.md`](docs/MODEL_LIMITATIONS.md) — Methodological critique, spurious regression warnings, and failure modes.
@@ -300,7 +424,7 @@ The test suite comprises **34 automated tests** across six modules covering CLI 
 
 ---
 
-## 16. Acknowledgements and Citations
+## Acknowledgements and Citations
 
 - **NOAA Global Monitoring Laboratory (GML):** Lan, X., Tans, P., & Thoning, K. W. *Trends in Atmospheric Carbon Dioxide* (Mauna Loa Observatory monthly record). [https://gml.noaa.gov/ccgg/trends/](https://gml.noaa.gov/ccgg/trends/)
 - **NASA Goddard Institute for Space Studies (GISS):** GISTEMP Team (2026) and Lenssen et al. (2019), *GISS Surface Temperature Analysis (GISTEMP), version 4*. [https://data.giss.nasa.gov/gistemp/](https://data.giss.nasa.gov/gistemp/)
@@ -309,3 +433,30 @@ The test suite comprises **34 automated tests** across six modules covering CLI 
 - **DOECLIM & Hector Simple Climate Model:** Kriegler, E. (2005), *Imprecise probability analysis of greenhouse effect and climate change* (DOECLIM formulation); Hartin, C. A., et al. (2015), *Hector v1.0*, Geoscientific Model Development, 8(4), 939–955.
 - **Econometrics & Radiative Forcing:** Granger, C. W., & Newbold, P. (1974), *Spurious regressions in econometrics*, Journal of Econometrics, 2(2), 111–120; Myhre, G., et al. (1998), *New estimates of radiative forcing due to well mixed greenhouse gases*, Geophysical Research Letters, 25(14), 2715–2718.
 - **IPCC Sixth Assessment Report (AR6 WGI):** Forster, P., et al. (2021), *The Earth's Energy Budget, Climate Feedbacks, and Climate Sensitivity*, Cambridge University Press.
+
+
+---
+
+## Citation and Research Use
+
+For attribution, reference the repository and the specific commit used in your analysis. Cite the original observational datasets and physical-model literature listed above. This repository is a computational research project; no peer-reviewed publication status is claimed here.
+
+## Author
+
+<div align="center">
+
+<img src="https://github.com/Tharunnagabramhagna.png" width="90" alt="Tharun Satrasala"/>
+
+### Tharun Satrasala
+
+Computer Science & Engineering · Artificial Intelligence & Machine Learning
+
+[GitHub Profile](https://github.com/Tharunnagabramhagna) · [Repository](https://github.com/Tharunnagabramhagna/climate-sensitivity-ml) · [Issues](https://github.com/Tharunnagabramhagna/climate-sensitivity-ml/issues)
+
+---
+
+**Predict with statistics. Interpret with physics. Validate with evidence.**
+
+<sub>Climate Sensitivity ML · Scientific Computing and Reproducible Research</sub>
+
+</div>
